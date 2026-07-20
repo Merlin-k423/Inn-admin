@@ -21,4 +21,16 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        additionalData: (content: string, filePath: string) => {
+          // Skip variables files to avoid self-referencing @use
+          if (filePath.includes('variables')) return content
+          return `@use "@/styles/variables" as *;\n${content}`
+        },
+      },
+    },
+  },
 })
