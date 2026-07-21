@@ -117,6 +117,48 @@
 
 ---
 
+## 阶段 4：仪表盘 ECharts 可视化（feature/dashboard）
+
+### 目标
+实现核心可视化看板，展示 ECharts 多图表混合布局能力，支持 KPI 指标卡 + 折线图 + 饼图 + 柱状图 + 雷达图。
+
+### 完成工作
+
+- [x] **`useECharts` Composable**：封装 ECharts 实例生命周期（init / setOption / resize / dispose），响应式驱动图表更新
+- [x] **KpiCard 组件**：带图标/颜色/趋势指示的指标卡片，支持鼠标悬停动效
+- [x] **ChartBox 组件**：通用图表容器（标题 + 卡片阴影 + 插槽扩展）
+- [x] **折线图**：双 Y 轴展示用户 & 订单周趋势，带渐变面积效果
+- [x] **饼图**：品类分布环形图，带圆角/描边/交互高亮
+- [x] **柱状图**：周收入趋势，渐变填充 + 圆角柱体
+- [x] **雷达图**：品类占比多维分析（占比分析）
+- [x] **最近订单表格**：Element Plus el-table 展示最新 10 条订单
+
+### 技术要点
+
+| 要点 | 说明 |
+|------|------|
+| **Composable 模式** | `useECharts(optionRef)` 将 ECharts 生命周期封装为可复用逻辑，不依赖 vue-echarts 库 |
+| **响应式驱动** | `watch(optionRef, updateChart)` 监听 option 变化自动刷新图表 |
+| **自适应** | `window.addEventListener('resize', handleResize)` 窗口变化时调用 `chart.resize()` |
+| **渐变填充** | `echarts.graphic.LinearGradient` 实现柱状图/面积图渐变 |
+| **并行请求** | `Promise.all` 同时请求 4 个接口，减少加载时间 |
+| **Grid 布局** | CSS Grid `grid-template-columns: 1fr 1fr` 实现双栏图表布局 |
+
+### 学习重点
+
+1. **[useECharts.ts](file:///c:/Users/%E6%85%95%E9%9D%92/Desktop/Temporary%20storage/my-project/Inn-admin/src/composables/useECharts.ts)** — Vue 3 Composable 的标准写法：在 `onMounted` 初始化、`onUnmounted` 清理、组合式 API 管理生命周期
+2. **ECharts Option 配置** — `tooltip` / `legend` / `grid` / `xAxis` / `yAxis` / `series` 六个核心字段的意义
+3. **双 Y 轴** — 折线图配置了两个 `yAxis`，第二个用 `yAxisIndex: 1` 绑定，解决用户和订单数量级不同的问题
+4. **环形饼图** — `radius: ['40%', '65%']` 实现空心环形效果
+
+### Git 提交
+
+```
+eb80a88 docs: 添加开发流程报告 docs/dev-report.md
+```
+
+---
+
 ## 项目 Git 分支结构
 
 ```
@@ -125,7 +167,7 @@ main（生产分支）
         ├── feature/basic-scaffold ✅
         ├── feature/router-layout ✅
         ├── feature/mock-api ✅
-        ├── feature/dashboard ⏳（进行中）
+        ├── feature/dashboard ✅
         ├── feature/user-mgmt 📋
         ├── feature/order-mgmt 📋
         ├── feature/file-mgmt 📋
