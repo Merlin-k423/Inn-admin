@@ -159,6 +159,39 @@ eb80a88 docs: 添加开发流程报告 docs/dev-report.md
 
 ---
 
+## 阶段 5：用户管理 CRUD（feature/user-mgmt）
+
+### 目标
+实现完整的用户管理模块，包含搜索筛选、表格展示、新增/编辑对话框、单条/批量删除、分页。
+
+### 完成工作
+
+- [x] **`src/types/user.ts`**：User / UserQuery / UserForm 类型定义
+- [x] **搜索表单**：关键词搜索（用户名/昵称/邮箱）+ 状态筛选 + 重置
+- [x] **数据表格**：分页列表、多选、角色 Tag 标签、状态 Tag 标签、操作列（编辑/删除）
+- [x] **新增对话框**：表单验证（必填/邮箱格式/手机号格式/密码长度）
+- [x] **编辑对话框**：回填已有数据，复用新增对话框的表单 + 验证规则
+- [x] **单条删除**：ElMessageBox 确认弹窗后删除
+- [x] **批量删除**：选中多条后统一删除
+- [x] **分页组件**：页数切换 + 每页条数切换
+
+### 关键设计
+
+| 设计 | 说明 |
+|------|------|
+| **`reactive` 查询参数** | `query` 用 `reactive` 而非 `ref`，多字段对象更自然 |
+| **表单复用** | 新增和编辑共享同一个 Dialog + Form，通过 `isEdit` 区分 |
+| **`Object.assign` 重置** | `Object.assign(form, defaultForm)` 保持响应性 |
+| **`finally` 保证** | `try ... finally` 确保 loading 状态一定被关闭 |
+| **操作后刷新** | 增/删/改成功后自动调用 `fetchUsers()` |
+
+### Git 提交
+
+```
+```
+
+---
+
 ## 项目 Git 分支结构
 
 ```
@@ -168,7 +201,7 @@ main（生产分支）
         ├── feature/router-layout ✅
         ├── feature/mock-api ✅
         ├── feature/dashboard ✅
-        ├── feature/user-mgmt 📋
+        ├── feature/user-mgmt ✅
         ├── feature/order-mgmt 📋
         ├── feature/file-mgmt 📋
         └── feature/settings 📋
