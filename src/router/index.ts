@@ -17,10 +17,11 @@ export const menuRoutes: RouteRecordRaw[] = [
   {
     path: '/dashboard',
     component: Layout,
+    redirect: '/dashboard/index',
     meta: { title: '仪表盘', icon: 'DataBoard' },
     children: [
       {
-        path: '',
+        path: 'index',
         name: 'Dashboard',
         component: () => import('@/views/dashboard/index.vue'),
         meta: { title: '数据看板' },
@@ -30,10 +31,11 @@ export const menuRoutes: RouteRecordRaw[] = [
   {
     path: '/user',
     component: Layout,
+    redirect: '/user/index',
     meta: { title: '用户管理', icon: 'User' },
     children: [
       {
-        path: '',
+        path: 'index',
         name: 'User',
         component: () => import('@/views/user/index.vue'),
         meta: { title: '用户列表' },
@@ -43,10 +45,11 @@ export const menuRoutes: RouteRecordRaw[] = [
   {
     path: '/order',
     component: Layout,
+    redirect: '/order/index',
     meta: { title: '订单管理', icon: 'ShoppingCart' },
     children: [
       {
-        path: '',
+        path: 'index',
         name: 'Order',
         component: () => import('@/views/order/index.vue'),
         meta: { title: '订单列表' },
@@ -56,10 +59,11 @@ export const menuRoutes: RouteRecordRaw[] = [
   {
     path: '/file',
     component: Layout,
+    redirect: '/file/index',
     meta: { title: '文件管理', icon: 'FolderOpened' },
     children: [
       {
-        path: '',
+        path: 'index',
         name: 'File',
         component: () => import('@/views/file/index.vue'),
         meta: { title: '文件列表' },
@@ -69,10 +73,11 @@ export const menuRoutes: RouteRecordRaw[] = [
   {
     path: '/settings',
     component: Layout,
+    redirect: '/settings/index',
     meta: { title: '系统设置', icon: 'Setting' },
     children: [
       {
-        path: '',
+        path: 'index',
         name: 'Settings',
         component: () => import('@/views/settings/index.vue'),
         meta: { title: '系统配置' },
@@ -84,7 +89,7 @@ export const menuRoutes: RouteRecordRaw[] = [
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/dashboard',
+    redirect: '/dashboard/index',
   },
   {
     path: '/login',

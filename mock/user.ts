@@ -18,8 +18,7 @@ export default [
   {
     url: '/api/user/login',
     method: 'post',
-    response: async () => {
-      await delay()
+    response: () => {
       return success({
         token: 'mock-token-' + Date.now(),
         username: 'admin',

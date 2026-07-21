@@ -38,9 +38,9 @@
             </template>
 
             <el-menu-item
-              v-for="child in item.children"
-              :key="child.path"
-              :index="child.path"
+              v-for="(child, idx) in item.children"
+              :key="`${item.path}-${idx}`"
+              :index="resolvePath(item.path, child.path)"
             >
               <el-icon>
                 <component :is="child.meta?.icon || 'Document'" />
@@ -60,6 +60,12 @@ import { useRoute } from 'vue-router'
 import { useLayoutStore } from '@/stores/layout'
 import { menuRoutes } from '@/router'
 import variables from '@/styles/variables.module.scss'
+
+function resolvePath(parent: string, child: string) {
+  if (child.startsWith('/')) return child
+  if (child === '') return parent
+  return `${parent}/${child}`
+}
 
 const route = useRoute()
 const layoutStore = useLayoutStore()
