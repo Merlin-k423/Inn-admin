@@ -10,7 +10,7 @@ export default defineConfig({
     vue(),
     vueDevTools(),
     viteMockServe({
-      mockPath: 'mock',
+      mockPath: 'src/mock',
       localEnabled: true,
       supportTs: true,
       watchFiles: true,
