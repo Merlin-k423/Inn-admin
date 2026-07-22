@@ -1,0 +1,12 @@
+@use './variables' as *;
+
+:export {
+  primary-color: $primary-color;
+  sidebar-bg: $sidebar-bg;
+  sidebar-text: $sidebar-text;
+  sidebar-active-text: $sidebar-active-text;
+  header-bg: $header-bg;
+  header-height: $header-height;
+  sidebar-width: $sidebar-width;
+  sidebar-collapsed-width: $sidebar-collapsed-width;
+}
